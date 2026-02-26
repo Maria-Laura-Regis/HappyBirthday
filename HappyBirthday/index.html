@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎉 Parabéns Helena!!! 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink: #ff6b9d;
+      --yellow: #ffd93d;
+      --green: #6bcb77;
+      --blue: #4d96ff;
+      --purple: #c77dff;
+      --orange: #ff9f43;
+      --red: #ff4757;
+      --skin: #ffcba4;
+      --stick: #2d2d2d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #fff9f0;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E🎉%3C/text%3E%3C/svg%3E") 16 16, auto;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff9f0 0px, #fff9f0 30px,
+        #fff0fb 30px, #fff0fb 60px
+      );
+    }
+
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .bit {
+      position: absolute;
+      border-radius: 2px;
+      animation: fall linear infinite;
+      opacity: 0.85;
+    }
+
+    .bit:nth-child(1)  { left:3%;  width:10px; height:10px; background:var(--pink);   animation-duration:5s;  animation-delay:0s;   top:-20px; transform:rotate(20deg); }
+    .bit:nth-child(2)  { left:8%;  width:8px;  height:14px; background:var(--yellow); animation-duration:6s;  animation-delay:0.5s; top:-20px; transform:rotate(-15deg); }
+    .bit:nth-child(3)  { left:15%; width:12px; height:8px;  background:var(--green);  animation-duration:4.5s;animation-delay:1s;   top:-20px; border-radius:50%; }
+    .bit:nth-child(4)  { left:22%; width:9px;  height:9px;  background:var(--blue);   animation-duration:7s;  animation-delay:0.2s; top:-20px; }
+    .bit:nth-child(5)  { left:30%; width:11px; height:7px;  background:var(--purple); animation-duration:5.5s;animation-delay:1.5s; top:-20px; transform:rotate(45deg); }
+    .bit:nth-child(6)  { left:38%; width:8px;  height:12px; background:var(--orange); animation-duration:6.5s;animation-delay:0.8s; top:-20px; }
+    .bit:nth-child(7)  { left:47%; width:13px; height:9px;  background:var(--red);    animation-duration:5s;  animation-delay:2s;   top:-20px; border-radius:50%; }
+    .bit:nth-child(8)  { left:55%; width:7px;  height:11px; background:var(--pink);   animation-duration:4s;  animation-delay:0.3s; top:-20px; }
+    .bit:nth-child(9)  { left:63%; width:10px; height:8px;  background:var(--yellow); animation-duration:6s;  animation-delay:1.2s; top:-20px; transform:rotate(-30deg); }
+    .bit:nth-child(10) { left:70%; width:9px;  height:13px; background:var(--green);  animation-duration:5.5s;animation-delay:0.6s; top:-20px; }
+    .bit:nth-child(11) { left:78%; width:12px; height:7px;  background:var(--blue);   animation-duration:7s;  animation-delay:1.8s; top:-20px; border-radius:50%; }
+    .bit:nth-child(12) { left:85%; width:8px;  height:10px; background:var(--purple); animation-duration:4.5s;animation-delay:0.9s; top:-20px; }
+    .bit:nth-child(13) { left:91%; width:11px; height:8px;  background:var(--orange); animation-duration:6s;  animation-delay:0.1s; top:-20px; }
+    .bit:nth-child(14) { left:96%; width:9px;  height:12px; background:var(--red);    animation-duration:5s;  animation-delay:1.4s; top:-20px; }
+    .bit:nth-child(15) { left:42%; width:14px; height:6px;  background:var(--pink);   animation-duration:5.8s;animation-delay:3s;   top:-20px; transform:rotate(10deg); }
+    .bit:nth-child(16) { left:18%; width:7px;  height:14px; background:var(--blue);   animation-duration:4.2s;animation-delay:2.5s; top:-20px; }
+    .bit:nth-child(17) { left:72%; width:10px; height:10px; background:var(--yellow); animation-duration:6.8s;animation-delay:0.7s; top:-20px; border-radius:50%; }
+    .bit:nth-child(18) { left:57%; width:13px; height:7px;  background:var(--green);  animation-duration:5.2s;animation-delay:1.9s; top:-20px; }
+
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity:1; }
+      100% { transform: translateY(110vh)  rotate(720deg); opacity:0.3; }
+    }
+
+    .balloons-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -200px;
+      animation: floatUp linear infinite;
+    }
+
+    .balloon-body {
+      width: 55px;
+      height: 68px;
+      border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+      position: relative;
+    }
+
+    .balloon-body::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 14px solid inherit;
+    }
+
+    .balloon-string {
+      width: 1px;
+      height: 80px;
+      background: #aaa;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .balloon-string::before {
+      content: attr(data-face);
+      position: absolute;
+      top: -72px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .b1 { left: 5%;  animation-duration: 12s; animation-delay: 0s; }
+    .b2 { left: 20%; animation-duration: 15s; animation-delay: 3s; }
+    .b3 { left: 75%; animation-duration: 13s; animation-delay: 1.5s; }
+    .b4 { left: 88%; animation-duration: 16s; animation-delay: 5s; }
+    .b5 { left: 50%; animation-duration: 11s; animation-delay: 7s; }
+
+    .b1 .balloon-body { background: radial-gradient(circle at 35% 35%, #ff9fd4, var(--pink)); }
+    .b2 .balloon-body { background: radial-gradient(circle at 35% 35%, #ffe87a, var(--yellow)); }
+    .b3 .balloon-body { background: radial-gradient(circle at 35% 35%, #8fe0ff, var(--blue)); }
+    .b4 .balloon-body { background: radial-gradient(circle at 35% 35%, #a0ffae, var(--green)); }
+    .b5 .balloon-body { background: radial-gradient(circle at 35% 35%, #e8a0ff, var(--purple)); }
+
+    .b1 .balloon-body::after { border-top-color: var(--pink); }
+    .b2 .balloon-body::after { border-top-color: var(--yellow); }
+    .b3 .balloon-body::after { border-top-color: var(--blue); }
+    .b4 .balloon-body::after { border-top-color: var(--green); }
+    .b5 .balloon-body::after { border-top-color: var(--purple); }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0)      rotate(-3deg); opacity:0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 1; }
+      100% { transform: translateY(-130vh) rotate(3deg);  opacity:0; }
+    }
+
+    .page {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px 60px;
+      gap: 0;
+    }
+
+    .title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      animation: titleWobble 1.5s ease-in-out infinite alternate;
+      position: relative;
+    }
+
+    .title span { display: inline-block; animation: letterBounce 0.6s infinite alternate; }
+    .title span:nth-child(1)  { color:var(--red);    animation-delay:0s; }
+    .title span:nth-child(2)  { color:var(--orange); animation-delay:0.06s; }
+    .title span:nth-child(3)  { color:var(--yellow); animation-delay:0.12s; }
+    .title span:nth-child(4)  { color:var(--green);  animation-delay:0.18s; }
+    .title span:nth-child(5)  { color:var(--blue);   animation-delay:0.24s; }
+    .title span:nth-child(6)  { color:var(--purple); animation-delay:0.30s; }
+    .title span:nth-child(7)  { color:var(--pink);   animation-delay:0.36s; }
+    .title span:nth-child(8)  { color:var(--red);    animation-delay:0.42s; }
+    .title span:nth-child(9)  { color:var(--orange); animation-delay:0.48s; }
+    .title span:nth-child(10) { color:var(--yellow); animation-delay:0.54s; }
+    .title span:nth-child(11) { color:var(--green);  animation-delay:0.60s; }
+    .title span:nth-child(12) { color:var(--blue);   animation-delay:0.66s; }
+    .title span:nth-child(13) { color:var(--purple); animation-delay:0.72s; }
+    .title span:nth-child(14) { color:var(--pink);   animation-delay:0.78s; }
+    .title span:nth-child(15) { color:var(--red);    animation-delay:0.84s; }
+    .title span:nth-child(16) { color:var(--orange); animation-delay:0.90s; }
+
+    @keyframes letterBounce {
+      from { transform: translateY(0) rotate(-3deg) scale(1); }
+      to   { transform: translateY(-12px) rotate(3deg) scale(1.15); }
+    }
+
+    .subtitle {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      color: #555;
+      text-align: center;
+      margin-bottom: 30px;
+      background: white;
+      border: 3px dashed var(--pink);
+      border-radius: 50px;
+      padding: 8px 28px;
+      animation: subtitleWiggle 2s ease-in-out infinite;
+    }
+
+    @keyframes subtitleWiggle {
+      0%,100% { transform: rotate(-1deg); }
+      50%      { transform: rotate(1deg); }
+    }
+
+    .scene {
+      position: relative;
+      width: min(900px, 95vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .friends-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      width: 100%;
+      position: relative;
+      z-index: 5;
+      padding: 0 40px;
+      margin-bottom: -30px;
+    }
+
+    .stick-person {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      animation: personBob 2s ease-in-out infinite;
+    }
+
+    .stick-person:nth-child(2) { animation-delay: 0.3s; }
+    .stick-person:nth-child(3) { animation-delay: 0.6s; }
+    .stick-person:nth-child(4) { animation-delay: 0.9s; }
+
+    @keyframes personBob {
+      0%,100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .head {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid var(--stick);
+      background: var(--skin);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      z-index: 2;
+      box-shadow: 4px 4px 0 var(--stick);
+      transition: transform 0.2s;
+    }
+
+    .head:hover { transform: scale(1.2) rotate(10deg); }
+
+    .head::before {
+      content: ' ';
+      font-size: 22px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      display: var(--hide-face, block);
+    }
+
+    .head::after {
+      content: '😄';
+      font-size: 18px;
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: var(--hide-face, none);
+    }
+
+    .head.has-photo::before,
+    .head.has-photo::after { display: none; }
+
+    .body-line {
+      width: 4px;
+      height: 70px;
+      background: var(--stick);
+      border-radius: 2px;
+      position: relative;
+      margin-top: -2px;
+    }
+
+    
+    .arms {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+    }
+
+    .arm-l, .arm-r {
+      position: absolute;
+      width: 40px;
+      height: 4px;
+      background: var(--stick);
+      border-radius: 2px;
+      top: 0;
+    }
+
+    .arm-l { right: 50%; transform-origin: right center; transform: rotate(30deg); animation: waveL 1s ease-in-out infinite alternate; }
+    .arm-r { left: 50%;  transform-origin: left center;  transform: rotate(-30deg); animation: waveR 1s ease-in-out infinite alternate; }
+
+    .stick-person:nth-child(2) .arm-l { animation-delay: 0.2s; }
+    .stick-person:nth-child(2) .arm-r { animation-delay: 0.2s; }
+
+    @keyframes waveL {
+      from { transform: rotate(30deg); }
+      to   { transform: rotate(-20deg); }
+    }
+    @keyframes waveR {
+      from { transform: rotate(-30deg); }
+      to   { transform: rotate(20deg); }
+    }
+
+    
+    .legs {
+      display: flex;
+      gap: 14px;
+      margin-top: 0;
+    }
+
+    .leg {
+      width: 4px;
+      height: 55px;
+      background: var(--stick);
+      border-radius: 2px;
+      transform-origin: top center;
+    }
+
+    .leg-l { transform: rotate(-10deg); animation: legL 1.2s ease-in-out infinite alternate; }
+    .leg-r { transform: rotate(10deg);  animation: legR 1.2s ease-in-out infinite alternate; }
+
+    @keyframes legL {
+      from { transform: rotate(-10deg); }
+      to   { transform: rotate(-25deg); }
+    }
+    @keyframes legR {
+      from { transform: rotate(10deg); }
+      to   { transform: rotate(25deg); }
+    }
+
+    .label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      background: white;
+      border: 3px solid var(--stick);
+      border-radius: 20px;
+      padding: 3px 14px;
+      margin-top: 8px;
+      box-shadow: 3px 3px 0 var(--stick);
+      white-space: nowrap;
+    }
+
+    .crown {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      animation: crownBounce 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes crownBounce {
+      from { transform: translateX(-50%) translateY(0) rotate(-5deg); }
+      to   { transform: translateX(-50%) translateY(-6px) rotate(5deg); }
+    }
+
+    .table-wrap {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .table-top {
+      width: min(800px, 90vw);
+      height: 30px;
+      background: linear-gradient(180deg, #a0522d, #8b4513);
+      border-radius: 15px 15px 5px 5px;
+      border: 4px solid #5c2d0a;
+      box-shadow: 0 6px 0 #3d1a05, 4px 4px 0 #3d1a05;
+      position: relative;
+      z-index: 20;
+    }
+
+    .table-top::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px, transparent 30px,
+        rgba(255,255,255,0.06) 30px, rgba(255,255,255,0.06) 32px
+      );
+      border-radius: 10px;
+    }
+
+    .table-body {
+      width: min(700px, 80vw);
+      height: 120px;
+      background: linear-gradient(180deg, #8b4513, #6b2f09);
+      border: 4px solid #3d1a05;
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 4px 8px 0 #3d1a05;
+    }
+
+    .cake-wrap {
+      position: absolute;
+      top: -150px; /* sits ON the table */
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: cakeWobble 2s ease-in-out infinite;
+    }
+
+    @keyframes cakeWobble {
+      0%,100% { transform: translateX(-50%) rotate(-1.5deg) translateY(0); }
+      50%      { transform: translateX(-50%) rotate(1.5deg) translateY(-5px); }
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 18px;
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .candle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame {
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(ellipse at 50% 100%, #fff176, #ffb300, #ff6d00);
+      border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+      box-shadow: 0 0 10px 4px rgba(255,160,0,0.6);
+      animation: flicker 0.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: scaleX(1)   scaleY(1)   rotate(-3deg); opacity:0.9; }
+      to   { transform: scaleX(1.2) scaleY(0.85) rotate(3deg);  opacity:1; }
+    }
+
+    .candle-body {
+      width: 12px;
+      height: 38px;
+      border-radius: 4px 4px 2px 2px;
+      border: 2px solid rgba(0,0,0,0.2);
+    }
+
+    .c1 .candle-body { background: linear-gradient(180deg, #ff6b9d, #c2185b); }
+    .c2 .candle-body { background: linear-gradient(180deg, #ffd93d, #f9a825); }
+    .c3 .candle-body { background: linear-gradient(180deg, #4d96ff, #1565c0); }
+    .c4 .candle-body { background: linear-gradient(180deg, #6bcb77, #2e7d32); }
+    .c5 .candle-body { background: linear-gradient(180deg, #c77dff, #7b1fa2); }
+
+    .layer {
+      border-radius: 8px;
+      border: 3px solid rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .layer3 { width: 220px; height: 55px; background: linear-gradient(160deg, #f8c8e0, #e91e8c); margin-bottom: -3px; }
+    .layer2 { width: 290px; height: 65px; background: linear-gradient(160deg, #fff9c4, #fdd835); margin-bottom: -3px; }
+    .layer1 { width: 360px; height: 75px; background: linear-gradient(160deg, #c8f5c8, #43a047); }
+
+    .layer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 12px;
+      background: white;
+      border-radius: 6px 6px 0 0;
+      opacity: 0.7;
+    }
+
+    /*  */
+    .layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 40%, #ff4757 3px, transparent 3px),
+        radial-gradient(circle at 30% 70%, #ffd93d 4px, transparent 4px),
+        radial-gradient(circle at 55% 35%, #4d96ff 3px, transparent 3px),
+        radial-gradient(circle at 75% 65%, #c77dff 4px, transparent 4px),
+        radial-gradient(circle at 90% 30%, #6bcb77 3px, transparent 3px),
+        radial-gradient(circle at 45% 80%, #ff6b9d 3px, transparent 3px);
+      background-size: 80px 80px;
+      opacity: 0.7;
+    }
+
+    .bubbles-row {
+      display: flex;
+      justify-content: space-around;
+      width: min(900px, 95vw);
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+      padding: 0 20px;
+    }
+
+    .bubble {
+      background: white;
+      border: 3px solid var(--stick);
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #333;
+      box-shadow: 4px 4px 0 var(--stick);
+      position: relative;
+      max-width: 180px;
+      text-align: center;
+      animation: bubblePop 3s ease-in-out infinite;
+    }
+
+    .bubble:nth-child(2) { animation-delay: 0.5s; }
+    .bubble:nth-child(3) { animation-delay: 1s; }
+    .bubble:nth-child(4) { animation-delay: 1.5s; }
+
+    .bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 20px;
+      border-left: 10px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 14px solid var(--stick);
+    }
+
+    .bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 22px;
+      border-left: 8px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 11px solid white;
+      z-index: 1;
+    }
+
+    @keyframes bubblePop {
+      0%,100% { transform: scale(1) rotate(-1deg); }
+      50%      { transform: scale(1.05) rotate(1deg); }
+    }
+
+    .message-card {
+      margin-top: 40px;
+      background: white;
+      border: 4px solid var(--stick);
+      border-radius: 24px;
+      padding: 30px 40px;
+      max-width: min(700px, 90vw);
+      text-align: center;
+      box-shadow: 8px 8px 0 var(--stick);
+      position: relative;
+      animation: cardFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%,100% { transform: rotate(-0.5deg) translateY(0); }
+      50%      { transform: rotate(0.5deg) translateY(-6px); }
+    }
+
+    .message-card::before {
+      content: '✨';
+      position: absolute;
+      top: -22px;
+      left: -22px;
+      font-size: 36px;
+      animation: spinStar 3s linear infinite;
+    }
+
+    .message-card::after {
+      content: '✨';
+      position: absolute;
+      bottom: -22px;
+      right: -22px;
+      font-size: 36px;
+      animation: spinStar 3s linear infinite reverse;
+    }
+
+    @keyframes spinStar {
+      from { transform: rotate(0deg) scale(1); }
+      to   { transform: rotate(360deg) scale(1.3); }
+    }
+
+    .message-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .message-text {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: var(--purple);
+      text-align: center;
+      animation: footerPulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes footerPulse {
+      from { transform: scale(1); color: var(--purple); }
+      to   { transform: scale(1.08); color: var(--pink); }
+    }
+
+    @media (max-width: 600px) {
+      .friends-row { padding: 0 10px; gap: 0; }
+      .head { width: 60px; height: 60px; }
+      .body-line { height: 55px; }
+      .leg { height: 42px; }
+      .layer3 { width: 150px; }
+      .layer2 { width: 200px; }
+      .layer1 { width: 250px; }
+      .cake-wrap { top: -120px; }
+      .bubble { max-width: 130px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+
+  
+  <div class="confetti-wrap">
+    <div class="bit"></div><div class="bit"></div><div class="bit"></div>
+    <div class="bit"></div><div class="bit"></div><div class="bit"></div>
+    <div class="bit"></div><div class="bit"></div><div class="bit"></div>
+    <div class="bit"></div><div class="bit"></div><div class="bit"></div>
+    <div class="bit"></div><div class="bit"></div><div class="bit"></div>
+    <div class="bit"></div><div class="bit"></div><div class="bit"></div>
+  </div>
+
+  
+  <div class="balloons-wrap">
+    <div class="balloon b1"><div class="balloon-body"></div><div class="balloon-string" data-face="🎈"></div></div>
+    <div class="balloon b2"><div class="balloon-body"></div><div class="balloon-string" data-face="🎉"></div></div>
+    <div class="balloon b3"><div class="balloon-body"></div><div class="balloon-string" data-face="🎊"></div></div>
+    <div class="balloon b4"><div class="balloon-body"></div><div class="balloon-string" data-face="💛"></div></div>
+    <div class="balloon b5"><div class="balloon-body"></div><div class="balloon-string" data-face="🎁"></div></div>
+  </div>
+
+  
+  <div class="page">
+
+    
+    <div class="title">
+      <span>P</span><span>a</span><span>r</span><span>a</span><span>b</span><span>é</span><span>n</span><span>s</span>
+      &nbsp;
+      <span>H</span><span>e</span><span>l</span><span>e</span><span>n</span><span>a</span><span>!</span><span>🎂</span>
+    </div>
+
+    <div class="subtitle">hoje é o dia mais feliz do mundo!! 🥳</div>
+
+    
+    <div class="scene">
+
+      
+      <div class="friends-row">
+
+        
+        <div class="stick-person">
+          <div class="head" style="
+            
+              
+              background-image: url('anav.jpeg');
+            
+          "></div>
+          <div class="body-line">
+            <div class="arms">
+              <div class="arm-l"></div>
+              <div class="arm-r"></div>
+            </div>
+          </div>
+          <div class="legs">
+            <div class="leg leg-l"></div>
+            <div class="leg leg-r"></div>
+          </div>
+          <div class="label">Você 😎</div>
+        </div>
+
+        <div class="stick-person">
+          <div class="head" style="
+            
+              
+              background-image: url('anaL.jpeg');
+            
+          "></div>
+          <div class="body-line">
+            <div class="arms">
+              <div class="arm-l"></div>
+              <div class="arm-r"></div>
+            </div>
+          </div>
+          <div class="legs">
+            <div class="leg leg-l"></div>
+            <div class="leg leg-r"></div>
+          </div>
+          <div class="label">Amiga 🤪</div>
+        </div>
+
+        <div class="stick-person" style="transform: scale(1.15);">
+          <div class="crown">👑</div>
+          <div class="head" style="
+            border-color: var(--pink);
+            box-shadow: 4px 4px 0 var(--pink), 0 0 0 4px var(--yellow);
+              background-image: url('helena.jpeg');
+            
+          "></div>
+          <div class="body-line" style="background: var(--pink);">
+            <div class="arms">
+              <div class="arm-l" style="background: var(--pink);"></div>
+              <div class="arm-r" style="background: var(--pink);"></div>
+            </div>
+          </div>
+          <div class="legs">
+            <div class="leg leg-l" style="background: var(--pink);"></div>
+            <div class="leg leg-r" style="background: var(--pink);"></div>
+          </div>
+          <div class="label" style="border-color: var(--pink); box-shadow: 4px 4px 0 var(--pink);">Helena 🌟</div>
+        </div>
+
+        <div class="stick-person">
+          <div class="head" style="
+          
+              background-image: url('maria.jpeg');
+            
+          "></div>
+          <div class="body-line">
+            <div class="arms">
+              <div class="arm-l"></div>
+              <div class="arm-r"></div>
+            </div>
+          </div>
+          <div class="legs">
+            <div class="leg leg-l"></div>
+            <div class="leg leg-r"></div>
+          </div>
+          <div class="label">Amiga 🙃</div>
+        </div>
+
+      </div>
+
+      <div class="table-wrap">
+        <div class="cake-wrap">
+          <div class="candles-row">
+            <div class="candle c1"><div class="flame"></div><div class="candle-body"></div></div>
+            <div class="candle c2"><div class="flame"></div><div class="candle-body"></div></div>
+            <div class="candle c3"><div class="flame"></div><div class="candle-body"></div></div>
+            <div class="candle c4"><div class="flame"></div><div class="candle-body"></div></div>
+            <div class="candle c5"><div class="flame"></div><div class="candle-body"></div></div>
+          </div>
+          <div class="layer layer3"></div>
+          <div class="layer layer2"></div>
+          <div class="layer layer1"></div>
+        </div>
+        <div class="table-top"></div>
+        <div class="table-body"></div>
+      </div>
+
+    </div>
+
+    <div class="bubbles-row">
+      <div class="bubble">Parabéns!! 🥳🥳</div>
+      <div class="bubble">CONGRATULATIONS! 🎉🎊</div>
+      <div class="bubble">MERRY CRISMASS! 🌈✨</div>
+      <div class="bubble">FELIZ NAVIDAD! 💖🎂</div>
+    </div>
+
+    <div class="message-card">
+      <div class="message-title">💌 Uma mensagem especial 💌</div>
+      <p class="message-text">
+       
+        FELIZ ANIVERSARIO BELENA!! 🎉<br><br>
+        🎂 Você merece todo o amor do mundo. Obrigada por ser uma amiga invrivel e uma pessoa melhor ainda. 💛
+      </p>
+    </div>
+
+    <div class="footer">TE AMO 💖 !</div>
+
+  </div>
+
+</body>
+</html>
